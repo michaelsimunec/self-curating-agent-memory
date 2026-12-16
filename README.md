@@ -1,6 +1,6 @@
 # self-curating-agent-memory
 
-![python](https://img.shields.io/badge/python-3.11%2B-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![tests](https://img.shields.io/badge/tests-174%20passing-brightgreen) ![dependencies](https://img.shields.io/badge/dependencies-none-lightgrey) ![no API key](https://img.shields.io/badge/API%20key-not%20needed-lightgrey)
+[![tests](https://github.com/michaelsimunec/self-curating-agent-memory/actions/workflows/tests.yml/badge.svg)](https://github.com/michaelsimunec/self-curating-agent-memory/actions/workflows/tests.yml) ![python](https://img.shields.io/badge/python-3.11%2B-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![dependencies](https://img.shields.io/badge/dependencies-none-lightgrey) ![no API key](https://img.shields.io/badge/API%20key-not%20needed-lightgrey)
 
 A small Python library and command line that gives an AI assistant a long-term memory about one person. It turns conversations into short facts that each name their source, keeps those facts tidy without ever deleting one, asks the person when it is unsure, and hands the assistant a size-limited slice of memory for each new message. The memory is a folder of Markdown pages that a person can read and edit, with a SQLite file beside it that indexes the pages and can be rebuilt from them at any time.
 
