@@ -1,0 +1,16 @@
+{
+  "note": "Invented answer key for the invented demo. Each term was copied from an approved answer written for the demo.",
+  "questions": [
+    {"id": "q1", "question": "Where does Tessa live now?", "terms": ["Millbrook"]},
+    {"id": "q2", "question": "What does Tessa charge per hour?", "terms": ["75"]},
+    {"id": "q3", "question": "Who is Maya Chen?", "terms": ["Maya Chen", "print co-op"]},
+    {"id": "q4", "question": "When are the Birchwood picture book sketches due?", "terms": ["November 27"]},
+    {"id": "q5", "question": "Who is the poetry book cover for?", "terms": ["Maya Okafor"]},
+    {"id": "q6", "question": "Which media does Tessa paint with?", "terms": ["gouache", "ink"]},
+    {"id": "q7", "question": "What does Tessa want to learn?", "terms": ["linocut"]},
+    {"id": "q8", "question": "Which day is Tessa's studio day?", "terms": ["Thursday"]},
+    {"id": "q9", "question": "What is Tessa's dog called?", "terms": ["Biscuit"]},
+    {"id": "q10", "question": "Which projects is Tessa working on right now?", "terms": ["Birchwood", "poetry book", "mural"]},
+    {"id": "q11", "question": "What is Tessa's favourite tea?", "terms": []}
+  ]
+}

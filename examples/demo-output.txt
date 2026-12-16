@@ -1,0 +1,294 @@
+self-curating-agent-memory demo. Every name, message and number below is invented. The model is a scripted
+stand-in and the clock is fake, so the counts describe this invented data and say nothing about
+how the library performs on real conversations.
+
+== Two weeks of messages ==
+Nov 02 09:05 [m-0001] Morning! I'm Tessa, a freelance illustrator based in Harbourview.
+Nov 02 09:07 [m-0002] I mostly work in gouache and ink.
+    batch m-0001,m-0002: added 4
+Nov 02 11:30 [m-0003] Started the Birchwood picture book today, the sketches are due on November 27.
+    batch m-0003: added 1
+Nov 03 02:00 nightly: 1 day summaries
+Nov 03 10:15 [m-0004] Coffee with Maya Chen from the print co-op, she will print my zines.
+    batch m-0004: added 1
+Nov 03 15:00 [m-0005] I charge 60 an hour for editorial work.
+    batch m-0005: added 1
+Nov 03 20:30 [m-0006] Thinking about learning linocut printing one day.
+    batch m-0006: added 1
+Nov 04 02:00 nightly: 1 day summaries
+Nov 04 09:40 [m-0007] Birchwood is 32 pages, landscape, with a woodland theme.
+    batch m-0007: added 3
+Nov 04 14:00 [m-0008] A new client, Maya Okafor, wants a cover for a poetry book.
+    batch m-0008: added 2
+Nov 05 02:00 nightly: 1 day summaries
+Nov 05 09:30 [m-0009] Sketched three cover options for the poetry book.
+    batch m-0009: FAILED (ExtractionError: the model reply held no JSON object); the items stay queued
+    batch m-0009: confirmed 1
+Nov 06 08:45 [m-0010] Maya said she can print the zines on Friday.
+    batch m-0010: no facts written
+Nov 06 20:10 [m-0011] Spent the whole evening painting with gouache again.
+    batch m-0011: confirmed 1
+Nov 07 02:00 nightly: 2 day summaries
+Nov 07 12:00 [m-0012] [refused: the message held an API key or token]
+Nov 09 02:00 weekly audit (raised/found): tag_merge 1/1
+Nov 09 09:20 [m-0013] We moved last weekend, I'm now in Millbrook.
+Nov 09 09:22 [m-0014] The Birchwood sketches are done.
+    batch m-0013,m-0014: added 1, superseded 1
+Nov 10 02:00 nightly: 1 day summaries, 1 entity summaries
+Nov 11 10:00 [m-0015] I raised my rate, I charge 75 an hour now.
+    batch m-0015: contradiction 1
+Nov 12 02:00 nightly: 1 day summaries
+Nov 12 11:00 [m-0016] Thanks, that is all for now.
+    batch m-0016: trivial 1
+Nov 13 15:00 [m-0017] Booked the thing for next week.
+    batch m-0017: no facts written
+Nov 14 02:00 nightly: 1 day summaries
+Nov 14 13:30 [m-0018] Still using Procreate for my roughs.
+    batch m-0018: added 1
+Nov 15 02:00 nightly: 1 day summaries
+Nov 15 18:00 [m-0019] Maya Chen says the zines are ready.
+    batch m-0019: no facts written
+Nov 16 02:00 nightly: 1 day summaries
+Nov 16 02:00 weekly audit (raised/found): nothing to ask
+Nov 17 02:00 nightly: 3 decayed
+Nov 17 09:00 the person adds one fact by hand, with no source message
+    manual fact: added
+
+== Questions raised so far (the human settles these) ==
+  #8  [confirm] Is this still true: has_studio_day = Thursday? (no source) Answer yes or no.
+  #1  [entity_create] Add project "Birchwood Picture Book" to memory? Answer yes or no.
+  #2  [entity_create] Add person "Maya Chen" to memory? Answer yes or no.
+  #3  [entity_create] Add person "Maya Okafor" to memory? Answer yes or no.
+  #4  [entity_link] Who is "Maya"? Candidates: person/maya-chen (Maya Chen), person/maya-okafor (Maya Okafor). Answer an id or none.
+  #5  [tag_merge] The tag "money" was used once. Answer a tag to merge it into, or keep.
+  #6  [contradiction] hourly_rate for user: memory has "60", a newer value is "75". Answer old or new.
+  #7  [category] Which tag fits "Booked the thing for next week."? Answer one of: work, family, health, money, hobby, travel, home, or none.
+
+== Recall before the questions are answered ==
+message: What does Tessa charge per hour, and who is Maya?
+  ## Always loaded
+  ### identity.md
+  # Tessa Marlow
+
+  ## Facts
+  - occupation: freelance illustrator (src m-0001; conf 0.76; seen 1; confirmed 2026-11-02; since 2026-11-02; decayed 1) {f1}
+  - was lives_in: Harbourview until 2026-11-10 (src m-0001; conf 0.80; seen 1; confirmed 2026-11-02; since 2026-11-02; by 14) {f2}
+  - hourly_rate: 60 (src m-0005; conf 0.80; seen 1; confirmed 2026-11-03; since 2026-11-03) {f7}
+  - wants_to_learn: linocut (src m-0006; conf 0.50; seen 1; confirmed 2026-11-04; since 2026-11-04) {f8}
+  - works_on: poetry book cover (src m-0008; conf 0.80; seen 2; confirmed 2026-11-06; since 2026-11-05) {f13}
+  - lives_in: Millbrook (src m-0013; conf 0.90; seen 1; confirmed 2026-11-10; since 2026-11-10) {f14}
+  - uses: Procreate (src m-0018; conf 0.80; seen 1; confirmed 2026-11-15; since 2026-11-15) {f16}
+  - has_studio_day: Thursday (src manual; conf 0.30; seen 1; confirmed 2026-11-17; since 2026-11-17) {f17}
+
+  ### preferences.md
+  # Preferences
+
+  ## Facts
+  - likes: gouache (src m-0002; conf 0.90; seen 2; confirmed 2026-11-07; since 2026-11-02) {f3}
+  - likes: ink (src m-0002; conf 0.76; seen 1; confirmed 2026-11-02; since 2026-11-02; decayed 1) {f4}
+
+  ### index.md
+  # Index
+
+  ## Person
+  - [Maya Chen](entities/person/maya-chen.md) (1 fact, proposed)
+  - [Maya Okafor](entities/person/maya-okafor.md) (1 fact, proposed)
+
+  ## Project
+  - [Birchwood Picture Book](entities/project/birchwood-picture-book.md) (5 facts, proposed)
+
+  ## Relevant to this message
+  - Maya Chen (unconfirmed): works at: the print co-op (since 2026-11-03) (source: entities/person/maya-chen.md, message m-0004)
+  - Maya Okafor (unconfirmed): role: client (since 2026-11-05) (source: entities/person/maya-okafor.md, message m-0008)
+  - 10:00 [m-0015] I raised my rate, I charge 75 an hour now. (source: journal/2026-11-11.md)
+  - 10:15 [m-0004] Coffee with Maya Chen from the print co-op, she will print my zines. (source: journal/2026-11-03.md)
+  - 15:00 [m-0005] I charge 60 an hour for editorial work. (source: journal/2026-11-03.md)
+  - 09:05 [m-0001] Morning! I'm Tessa, a freelance illustrator based in Harbourview. (source: journal/2026-11-02.md)
+  - 2026-11-15: Maya Chen says the zines are ready. (source: message m-0019)
+  - 2026-11-06: Maya said she can print the zines on Friday. (source: message m-0010)
+  - 2026-11-04: A new client, Maya Okafor, wants a cover for a poetry book. (source: message m-0008)
+
+recall test 'before' at budget 900: had 8, partly 1, missed 1, unjudged 1
+  q1   had      Where does Tessa live now? (always-loaded pages were enough)
+  q2   had      What does Tessa charge per hour?
+  q3   had      Who is Maya Chen?
+  q4   had      When are the Birchwood picture book sketches due?
+  q5   had      Who is the poetry book cover for? (always-loaded pages were enough)
+  q6   had      Which media does Tessa paint with? (always-loaded pages were enough)
+  q7   had      What does Tessa want to learn? (always-loaded pages were enough)
+  q8   had      Which day is Tessa's studio day? (always-loaded pages were enough)
+  q9   missed   What is Tessa's dog called? (missing: Biscuit)
+  q10  partly   Which projects is Tessa working on right now? (missing: mural)
+  q11  unjudged What is Tessa's favourite tea?
+
+== The human answers ==
+  #8  [confirm] answered 'yes': fact confirmed
+  #1  [entity_create] answered 'yes': project/birchwood-picture-book is now active
+  #2  [entity_create] answered 'yes': person/maya-chen is now active
+  #3  [entity_create] answered 'yes': person/maya-okafor is now active
+  #4  [entity_link] answered 'person/maya-chen': linked to person/maya-chen
+  #5  [tag_merge] answered 'keep': kept
+  #6  [contradiction] answered 'new': hourly_rate is now 75
+  #7  [category] answered 'work': tag set to work
+
+== Recall after ==
+message: What does Tessa charge per hour, and who is Maya?
+  ## Always loaded
+  ### identity.md
+  # Tessa Marlow
+
+  ## Facts
+  - occupation: freelance illustrator (src m-0001; conf 0.76; seen 1; confirmed 2026-11-02; since 2026-11-02; decayed 1) {f1}
+  - was lives_in: Harbourview until 2026-11-10 (src m-0001; conf 0.80; seen 1; confirmed 2026-11-02; since 2026-11-02; by 14) {f2}
+  - was hourly_rate: 60 until 2026-11-17 (src m-0005; conf 0.80; seen 1; confirmed 2026-11-03; since 2026-11-03; by 18) {f7}
+  - wants_to_learn: linocut (src m-0006; conf 0.50; seen 1; confirmed 2026-11-04; since 2026-11-04) {f8}
+  - works_on: poetry book cover (src m-0008; conf 0.80; seen 2; confirmed 2026-11-06; since 2026-11-05) {f13}
+  - lives_in: Millbrook (src m-0013; conf 0.90; seen 1; confirmed 2026-11-10; since 2026-11-10) {f14}
+  - uses: Procreate (src m-0018; conf 0.80; seen 1; confirmed 2026-11-15; since 2026-11-15) {f16}
+  - has_studio_day: Thursday (src manual; conf 0.70; seen 2; confirmed 2026-11-17; since 2026-11-17) {f17}
+  - hourly_rate: 75 (src m-0015; conf 0.80; seen 1; confirmed 2026-11-17; since 2026-11-17) {f18}
+
+  ### preferences.md
+  # Preferences
+
+  ## Facts
+  - likes: gouache (src m-0002; conf 0.90; seen 2; confirmed 2026-11-07; since 2026-11-02) {f3}
+  - likes: ink (src m-0002; conf 0.76; seen 1; confirmed 2026-11-02; since 2026-11-02; decayed 1) {f4}
+
+  ### index.md
+  # Index
+
+  ## Person
+  - [Maya Chen](entities/person/maya-chen.md) (1 fact)
+  - [Maya Okafor](entities/person/maya-okafor.md) (1 fact)
+
+  ## Project
+  - [Birchwood Picture Book](entities/project/birchwood-picture-book.md) (5 facts)
+
+  ## Relevant to this message
+  - Maya Chen: works at: the print co-op (since 2026-11-03) (source: entities/person/maya-chen.md, message m-0004)
+  - Maya Okafor: role: client (since 2026-11-05) (source: entities/person/maya-okafor.md, message m-0008)
+  - 10:00 [m-0015] I raised my rate, I charge 75 an hour now. (source: journal/2026-11-11.md)
+  - 10:15 [m-0004] Coffee with Maya Chen from the print co-op, she will print my zines. (source: journal/2026-11-03.md)
+  - 15:00 [m-0005] I charge 60 an hour for editorial work. (source: journal/2026-11-03.md)
+  - 09:05 [m-0001] Morning! I'm Tessa, a freelance illustrator based in Harbourview. (source: journal/2026-11-02.md)
+  - 2026-11-15: Maya Chen says the zines are ready. (source: message m-0019)
+  - 2026-11-06: Maya said she can print the zines on Friday. (source: message m-0010)
+  - 2026-11-04: A new client, Maya Okafor, wants a cover for a poetry book. (source: message m-0008)
+
+recall test 'after' at budget 900: had 8, partly 1, missed 1, unjudged 1
+  q1   had      Where does Tessa live now? (always-loaded pages were enough)
+  q2   had      What does Tessa charge per hour? (always-loaded pages were enough)
+  q3   had      Who is Maya Chen?
+  q4   had      When are the Birchwood picture book sketches due?
+  q5   had      Who is the poetry book cover for? (always-loaded pages were enough)
+  q6   had      Which media does Tessa paint with? (always-loaded pages were enough)
+  q7   had      What does Tessa want to learn? (always-loaded pages were enough)
+  q8   had      Which day is Tessa's studio day? (always-loaded pages were enough)
+  q9   missed   What is Tessa's dog called? (missing: Biscuit)
+  q10  partly   Which projects is Tessa working on right now? (missing: mural)
+  q11  unjudged What is Tessa's favourite tea?
+
+Raw messages already carried the new rate, so the answer key was met before the answer. What the
+human answer changed is the pages: the old rate now reads 'was' and the new one is current.
+
+== A second strategy on the same key: a tight budget, no neighbours ==
+recall test 'tight' at budget 260: had 6, partly 0, missed 4, unjudged 1
+  q1   had      Where does Tessa live now?
+  q2   had      What does Tessa charge per hour?
+  q3   had      Who is Maya Chen?
+  q4   had      When are the Birchwood picture book sketches due?
+  q5   had      Who is the poetry book cover for?
+  q6   missed   Which media does Tessa paint with? (missing: gouache, ink)
+  q7   had      What does Tessa want to learn? (always-loaded pages were enough)
+  q8   missed   Which day is Tessa's studio day? (missing: Thursday)
+  q9   missed   What is Tessa's dog called? (missing: Biscuit)
+  q10  missed   Which projects is Tessa working on right now? (missing: Birchwood, poetry book, mural)
+  q11  unjudged What is Tessa's favourite tea?
+Change from the normal budget:
+  q6: had -> missed
+  q8: had -> missed
+  q10: partly -> missed
+
+== Another approach on the same key: a plain search over the raw messages ==
+recall test 'raw-messages' at budget 900: had 5, partly 0, missed 5, unjudged 1
+  q1   had      Where does Tessa live now?
+  q2   had      What does Tessa charge per hour?
+  q3   had      Who is Maya Chen?
+  q4   had      When are the Birchwood picture book sketches due?
+  q5   had      Who is the poetry book cover for?
+  q6   missed   Which media does Tessa paint with? (missing: gouache, ink)
+  q7   missed   What does Tessa want to learn? (missing: linocut)
+  q8   missed   Which day is Tessa's studio day? (missing: Thursday)
+  q9   missed   What is Tessa's dog called? (missing: Biscuit)
+  q10  missed   Which projects is Tessa working on right now? (missing: Birchwood, poetry book, mural)
+  q11  unjudged What is Tessa's favourite tea?
+Change from the memory's recall:
+  q6: had -> missed
+  q7: had -> missed
+  q8: had -> missed
+  q10: partly -> missed
+
+== The pages the nightly pass wrote ==
+insights.md:
+  # Insights
+  
+  - [open] Two rates are on file; confirm which one applies. (2026-11-11)
+journal/2026-11-11.md:
+  # Journal 2026-11-11
+  
+  - 10:00 [m-0015] I raised my rate, I charge 75 an hour now.
+  - summary: 1 message(s), starting with: I raised my rate, I charge 75 [m-0015]
+summaries/project-birchwood-picture-book.md (header {'date': '2026-11-10', 'facts': '5', 'newest': '15'}):
+  Birchwood Picture Book has 5 current facts: status: sketches done; theme: woodland; format: landscape; page count: 32.
+
+== Write checks and maintenance counts (invented data, stand-in model) ==
+write checks:
+  live_facts: 16
+  duplicate_rate: 0.00
+  supersede_correctness: 1.00
+  single_valued_with_two_current_values: 0
+  questions_per_100_messages: 44.44
+  facts_with_source: 0.94
+  human_override_share: 0.20
+maintenance counts:
+  folded: 0
+  decayed: 3
+  summaries_written: 1
+  summaries_due: 1
+
+== Two months later: decay and stale facts ==
+Once-seen facts that were never confirmed have lost confidence, one step per period:
+  occupation = freelance illustrator: confidence 0.64 after 4 step(s)
+  likes = ink: confidence 0.64 after 4 step(s)
+  wants_to_learn = linocut: confidence 0.34 after 4 step(s)
+  lives_in = Millbrook: confidence 0.78 after 3 step(s)
+  uses = Procreate: confidence 0.68 after 3 step(s)
+  hourly_rate = 75: confidence 0.68 after 3 step(s)
+audit (raised/found): confirm 5/13 (a cap keeps one audit from flooding the person with questions)
+  #9  Is this still true: occupation = freelance illustrator? (seen once, 59 days old) Answer yes or no.
+      answered 'yes': fact confirmed
+  #10 Is this still true: likes = ink? (seen once, 59 days old) Answer yes or no.
+      answered 'yes': fact confirmed
+  #11 Is this still true: due_date = November 27? (seen once, 59 days old) Answer yes or no.
+      answered 'yes': fact confirmed
+  #12 Is this still true: works_at = the print co-op? (seen once, 58 days old) Answer yes or no.
+      answered 'yes': fact confirmed
+  #13 Is this still true: wants_to_learn = linocut? (seen once, 58 days old) Answer yes or no.
+      answered 'no': fact retired
+Identity page after the move and the retired wish:
+  # Tessa Marlow
+  
+  ## Facts
+  - occupation: freelance illustrator (src m-0001; conf 0.70; seen 2; confirmed 2027-01-01; since 2026-11-02; decayed 4) {f1}
+  - was lives_in: Harbourview until 2026-11-10 (src m-0001; conf 0.80; seen 1; confirmed 2026-11-02; since 2026-11-02; by 14) {f2}
+  - was hourly_rate: 60 until 2026-11-17 (src m-0005; conf 0.80; seen 1; confirmed 2026-11-03; since 2026-11-03; by 18) {f7}
+  - was wants_to_learn: linocut until 2027-01-01 (src m-0006; conf 0.34; seen 1; confirmed 2026-11-04; since 2026-11-04; decayed 4) {f8}
+  - works_on: poetry book cover (src m-0008; conf 0.80; seen 2; confirmed 2026-11-06; since 2026-11-05) {f13}
+  - lives_in: Millbrook (src m-0013; conf 0.78; seen 1; confirmed 2026-11-10; since 2026-11-10; decayed 3) {f14}
+  - uses: Procreate (src m-0018; conf 0.68; seen 1; confirmed 2026-11-15; since 2026-11-15; decayed 3) {f16}
+  - has_studio_day: Thursday (src manual; conf 0.70; seen 2; confirmed 2026-11-17; since 2026-11-17) {f17}
+  - hourly_rate: 75 (src m-0015; conf 0.68; seen 1; confirmed 2026-11-17; since 2026-11-17; decayed 3) {f18}
+
+== The index is rebuildable ==
+rebuilt from the Markdown pages: 4 entities, 18 facts, 0 items, 21 pages
